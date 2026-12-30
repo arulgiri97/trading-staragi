@@ -45,22 +45,40 @@ def run_backtest(name, f_ema, s_ema, r_entry):
 
 df = run_backtest(index_choice, ema_fast, ema_slow, rsi_val)
 
-# Dashboard Metrics
+# Metrics Calculation
 total_return = (df['Strategy_Returns'].sum() * 100)
-win_rate = len(df[df['Strategy_Returns'] > 0]) / len(df[df['Signal'] == 1]) * 100 if len(df[df['Signal'] == 1]) > 0 else 0
+trade_count = len(df[df['Signal'] == 1])
+win_rate = len(df[df['Strategy_Returns'] > 0]) / trade_count * 100 if trade_count > 0 else 0
 
+# Dashboard Metrics
 col1, col2, col3 = st.columns(3)
 col1.metric("மொத்த லாபம்/நஷ்டம் (%)", f"{total_return:.2f}%")
 col2.metric("வெற்றி விகிதம் (Win Rate)", f"{win_rate:.1f}%")
-col3.metric("தற்போதைய விர்ச்சுவல் இருப்பு", f"₹{st.session_state.balance:,.2f}")
+col3.metric("டிரேட்களின் எண்ணிக்கை", trade_count)
+
+# --- புதிய அம்சம்: Copy Summary Section ---
+st.markdown("---")
+st.subheader("📋 ஸ்ட்ரேட்டஜி ரிப்போர்ட் (Copy for Agent)")
+
+# ரிப்போர்ட் தயாரித்தல்
+summary_report = f"""
+--- Sowdhu Trading Lab Report ---
+Index: {index_choice}
+Settings: Fast EMA({ema_fast}), Slow EMA({ema_slow}), RSI Entry({rsi_val})
+Results:
+- Total Returns: {total_return:.2f}%
+- Win Rate: {win_rate:.1f}%
+- Total Trades: {trade_count}
+---------------------------------
+"""
+
+# Text Area to copy easily
+st.text_area("கீழே உள்ள ரிப்போர்ட்டை அப்படியே காப்பி செய்து ஏஜெண்டிற்கு அனுப்பவும்:", value=summary_report, height=150)
 
 # Charts
+st.markdown("---")
 st.subheader("📊 பிரைஸ் ஆக்ஷன் & EMA கிராஸ் ஓவர்")
 st.line_chart(df.set_index('Date')[['Close', 'EMA_Fast', 'EMA_Slow']])
 
 st.subheader("📉 RSI மொமெண்டம்")
 st.line_chart(df.set_index('Date')[['RSI']])
-
-# Data Table
-st.subheader("📋 பேக் டெஸ்டிங் தரவுகள் (Backtest Data)")
-st.dataframe(df.tail(20))
