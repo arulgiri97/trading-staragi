@@ -2,7 +2,8 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 
-st.set_page_config(page_title='Trading Lab', layout='wide')
+# Page Configuration - புதிய பெயர் "Shout Trading Lab"
+st.set_page_config(page_title='Shout Trading Lab', layout='wide')
 
 if 'balance' not in st.session_state:
     st.session_state.balance = 100000.0
@@ -10,9 +11,10 @@ if 'balance' not in st.session_state:
 if 'portfolio' not in st.session_state:
     st.session_state.portfolio = {}
 
-st.title('📈 நாமக்கல் டிரேடிங் & ஸ்ட்ரேட்டஜி லேப்')
+# அப்ளிகேஷன் தலைப்பு மாற்றம்
+st.title('📈 Shout Trading Lab')
 
-st.write('EMA மற்றும் RSI குறிகாட்டிகளுடன் கூடிய விர்ச்சுவல் டிரேடிங் பிளாட்ஃபார્મ்.')
+st.write('EMA மற்றும் RSI குறிகாட்டிகளுடன் கூடிய விர்ச்சுவல் டிரேடிங் பிளாட்ஃபார்ம்்.')
 
 st.sidebar.header('⚙ அமைப்புகள்')
 
@@ -22,7 +24,7 @@ ema_fast = st.sidebar.slider('Fast EMA', 5, 30, 20)
 ema_slow = st.sidebar.slider('Slow EMA', 30, 100, 50)
 
 st.sidebar.markdown('---')
-st.sidebar.metric('விர்ச்சுவல இருப்பு', f'₹{st.session_state.balance:,.2f}')
+st.sidebar.metric('விர்ச்சுவல் இருப்பு', f'₹{st.session_state.balance:,.2f}')
 
 @st.cache_data
 def get_data(name, f_ema, s_ema):
@@ -38,7 +40,7 @@ df = get_data(index_choice, ema_fast, ema_slow)
 
 curr_price = df['Close'].iloc[-1]
 
-st.metric('தற்போத Vallயம்', f'₹{curr_price:,.2f}')
+st.metric('தற்போதைய விலை', f'₹{curr_price:,.2f}')
 
 st.line_chart(df.set_index('Date')[['Close', 'EMA_Fast', 'EMA_Slow']])
 
@@ -49,7 +51,7 @@ if st.button('Buy'):
     if st.session_state.balance >= cost:
         st.session_state.balance -= cost
         st.session_state.portfolio[index_choice] = st.session_state.portfolio.get(index_choice, 0) + qty
-        st.success('வெற்றிகரமாகSuccessfully!')
+        st.success('வெற்றிகரமாக வாங்கப்பட்டது!')
     else:
         st.error('போதிய பணமில்லை!')
 
