@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 
-st.set_page_config(page_title='Namakkal Trading Lab', layout='wide')
+st.set_page_config(page_title='Trading Lab', layout='wide')
 
 if 'balance' not in st.session_state:
     st.session_state.balance = 100000.0
